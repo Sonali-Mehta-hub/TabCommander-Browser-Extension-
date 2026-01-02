@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Voice Browser Shortcuts</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+
+  <h2>Voice Shortcuts</h2>
+
+  <!-- ADD COMMAND -->
+  <section class="section">
+    <input
+      type="text"
+      id="commandInput"
+      placeholder="Command (e.g. open youtube)"
+    />
+
+    <input
+      type="text"
+      id="urlInput"
+      placeholder="URL (https://...)"
+    />
+
+    <button id="saveBtn">Save</button>
+  </section>
+
+  <!-- COMMAND LIST -->
+  <section class="section">
+    <h4>Saved Commands</h4>
+    <ul id="commandList"></ul>
+  </section>
+
+  <!-- VOICE CONTROL -->
+  <section class="section">
+    <button id="startVoice">🎤 Start Listening</button>
+    <button id="stopVoice">🛑 Stop</button>
+
+    <p id="status">Status: Idle</p>
+    <p id="spokenText"></p>
+  </section>
+
+  <input
+  type="text"
+  id="manualCommand"
+  placeholder="Edit or type command and press Enter"
+/>
+
+
+  <small>Built by Sonali</small>
+
+  <!-- SCRIPTS (ORDER MATTERS) -->
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+
+</body>
+</html>

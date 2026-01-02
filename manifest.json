@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Voice Browser Shortcuts",
+  "version": "2.0",
+  "description": "One-click continuous voice control for browser tabs",
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "permissions": [
+    "tabs",
+    "storage"
+  
+  ],
+
+  "commands": {
+  "open_palette": {
+    "suggested_key": {
+      "default": "Ctrl+Space"
+    },
+    "description": "Open Command Palette"
+  }
+},
+
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
