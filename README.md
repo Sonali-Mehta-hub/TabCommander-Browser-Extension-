@@ -76,15 +76,15 @@ The main popup UI where users define commands and control the browser.
 ---
 
 ### 3️⃣ Typing a Command (`open gpt`)
-User types a command instead of speaking.  
-This avoids speech recognition issues.
+User speaking command while it shows listening .  
 
 ![Typing Command](assests/extension_3.png)
 
 ---
 
 ### 4️⃣ Smart Tab Switching (WhatsApp Example)
- opening a new tab, the extension opened WhatsApp tab.
+ opening a new tab, the extension opened WhatsApp tab by typing the command instead of speaking .
+ This avoids speech recognition issues.
 
 ![Smart Switch](assests/extension_4.png)
 
@@ -202,5 +202,6 @@ Chrome Extensions • Productivity Tools • Frontend Systems
 ## 📜 License
 
 MIT License
+
 
 
