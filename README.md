@@ -84,7 +84,7 @@ This avoids speech recognition issues.
 ---
 
 ### 4️⃣ Smart Tab Switching (WhatsApp Example)
-Instead of opening a new tab, the extension switches to the already opened WhatsApp tab.
+ opening a new tab, the extension opened WhatsApp tab.
 
 ![Smart Switch](assests/extension_4.png)
 
@@ -202,4 +202,5 @@ Chrome Extensions • Productivity Tools • Frontend Systems
 ## 📜 License
 
 MIT License
+
 
