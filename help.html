@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TabCommander Help</title>
+  <style>
+    body {
+      background: #0f0f13;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 24px;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #13131a;
+      border: 1px solid #1e1e2a;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      color: #e2e8f0;
+    }
+
+    h2 {
+      margin: 24px 0 10px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    p,
+    li {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #e2e8f0;
+      margin: 0 0 12px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    code {
+      background: rgba(124, 58, 237, 0.12);
+      color: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    .note {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .link-row {
+      margin-top: 24px;
+    }
+
+    .link-row a {
+      color: #7c3aed;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .link-row a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <h1>TabCommander Help</h1>
+
+      <p>TabCommander helps you manage saved commands, open tabs, and tab sessions from a single popup UI.</p>
+
+      <h2>Search & command entry</h2>
+      <ul>
+        <li>The top search bar lets you search your saved commands and open tabs instantly.</li>
+        <li>Type a command and press <code>Enter</code> to execute it immediately.</li>
+        <li>Press the suggested item in the dropdown or use arrow keys + <code>Enter</code> to select faster.</li>
+      </ul>
+
+      <h2>Saved commands</h2>
+      <ul>
+        <li>Use the add command section to store a custom command name and URL.</li>
+        <li>Example: enter <code>open gpt</code> and <code>https://chat.openai.com</code>, then click <strong>Save</strong>.</li>
+        <li>The saved commands list shows the command key and the destination URL.</li>
+        <li>Clicking a saved command or typing it will open the related URL.</li>
+      </ul>
+
+      <h2>Open tabs search</h2>
+      <ul>
+        <li>Type <code>find &lt;keyword&gt;</code> to search through open tab titles and URLs.</li>
+        <li>The dropdown shows matching tabs and lets you jump to one instantly.</li>
+        <li>This helps if you want to switch to a tab without manually scanning all open windows.</li>
+      </ul>
+
+      <h2>Saved sessions</h2>
+      <ul>
+        <li>Use <code>save session &lt;name&gt;</code> to store all currently open tabs as a session.</li>
+        <li>The session list displays saved sessions and the number of tabs in each.</li>
+        <li>Click <strong>Restore</strong> to reopen all tabs from that saved session.</li>
+        <li>Use <code>restore session &lt;name&gt;</code> in the command input if you prefer keyboard control.</li>
+      </ul>
+
+      <h2>Voice controls</h2>
+      <ul>
+        <li>Click <strong>Start</strong> to begin voice command listening.</li>
+        <li>Click <strong>Stop</strong> to stop listening.</li>
+        <li>Your spoken text appears below the buttons so you can verify what the extension heard.</li>
+      </ul>
+
+      <h2>Popup layout</h2>
+      <ul>
+        <li>The search bar is at the top for immediate use.</li>
+        <li>The add command card groups the command + URL entry fields together.</li>
+        <li>The saved commands section shows your custom command shortcuts.</li>
+        <li>The sessions section shows saved tab sets with quick restore buttons.</li>
+      </ul>
+
+      <h2>Common issues</h2>
+      <ul>
+        <li><strong>Command not opening:</strong> make sure the command key is saved and you type it correctly. Try the exact command name shown in the saved commands list.</li>
+        <li><strong>Session not restoring:</strong> save a session first with <code>save session &lt;name&gt;</code>, then refresh the popup or click the restore button again.</li>
+        <li><strong>Nothing appears in the dropdown:</strong> start typing a saved command or use <code>find &lt;keyword&gt;</code> for open tab search.</li>
+        <li><strong>Voice doesn’t work:</strong> ensure your browser has microphone permission and click <strong>Start</strong> to begin listening.</li>
+      </ul>
+
+      <p class="note">Use the link in the popup to open this help page anytime and review how each feature works.</p>
+
+      <div class="link-row">
+        <a href="popup.html">Back to TabCommander</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

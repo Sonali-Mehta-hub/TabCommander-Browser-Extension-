@@ -8,23 +8,35 @@
 
 <body>
 
-  <h2>Voice Shortcuts</h2>
+  <h2><span class="title-icon">⌘</span> Voice Shortcuts</h2>
+
+  <section class="section search-section">
+    <input
+      type="text"
+      id="manualCommand"
+      placeholder="Search saved commands or tabs..."
+    />
+    <ul id="autocompleteList" class="dropdown hidden"></ul>
+    <a id="helpLink" class="help-link" href="#">Learn how to use tabCommander</a>
+  </section>
 
   <!-- ADD COMMAND -->
   <section class="section">
-    <input
-      type="text"
-      id="commandInput"
-      placeholder="Command (e.g. open youtube)"
-    />
+    <div class="add-section">
+      <input
+        type="text"
+        id="commandInput"
+        placeholder="Command (e.g. open youtube)"
+      />
 
-    <input
-      type="text"
-      id="urlInput"
-      placeholder="URL (https://...)"
-    />
+      <input
+        type="text"
+        id="urlInput"
+        placeholder="URL (https://...)"
+      />
 
-    <button id="saveBtn">Save</button>
+      <button id="saveBtn">Save</button>
+    </div>
   </section>
 
   <!-- COMMAND LIST -->
@@ -35,19 +47,19 @@
 
   <!-- VOICE CONTROL -->
   <section class="section">
-    <button id="startVoice">🎤 Start Listening</button>
-    <button id="stopVoice">🛑 Stop</button>
+    <div class="voice-buttons">
+      <button id="startVoice">🎤 Start</button>
+      <button id="stopVoice">🛑 Stop</button>
+    </div>
 
     <p id="status">Status: Idle</p>
     <p id="spokenText"></p>
   </section>
 
-  <input
-  type="text"
-  id="manualCommand"
-  placeholder="Edit or type command and press Enter"
-/>
-
+  <section class="section">
+    <h4>Saved Sessions</h4>
+    <ul id="sessionList"></ul>
+  </section>
 
   <small>Built by Sonali</small>
 

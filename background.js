@@ -1,29 +1,58 @@
+importScripts("storage.js");
+
 let voiceTabId = null;
 
 /* ================= NORMALIZATION ================= */
-
 function normalize(text) {
   return text
     .toLowerCase()
-    .replace(/\s+/g, "") // chat gpt -> chatgpt
+    .replace(/[^a-z0-9]/g, "")
     .trim();
 }
 
-/* ================= VOICE TAB CONTROL ================= */
+function extractKey(text, triggers) {
+  let cleaned = text.toLowerCase();
 
+  triggers.forEach((trigger) => {
+    cleaned = cleaned.replace(new RegExp(`\\b${trigger}\\b`, "gi"), " ");
+  });
+
+  cleaned = cleaned.replace(
+    /\b(please|kindly|now|thanks|thank you|could you|can you)\b/gi,
+    " "
+  );
+
+  cleaned = cleaned.replace(/\s+/g, " ").trim();
+  return normalize(cleaned);
+}
+
+function extractSessionName(text, trigger) {
+  return text
+    .replace(new RegExp(`^${trigger}`, "i"), "")
+    .trim();
+}
+
+function sendStatus(text) {
+  chrome.runtime.sendMessage({ type: "STATUS", text });
+}
+
+function sendSessionList() {
+  chrome.runtime.sendMessage({ type: "SESSION_LIST" });
+}
+
+/* ================= VOICE TAB CONTROL ================= */
 async function openVoiceTab() {
   if (voiceTabId) return;
 
   const tab = await chrome.tabs.create({
     url: chrome.runtime.getURL("voice.html"),
     pinned: true,
-    active: false
+    active: false,
   });
 
   voiceTabId = tab.id;
   console.log("🎧 Voice tab opened:", voiceTabId);
 
-  // 🔥 WAIT until tab is fully loaded
   await new Promise((resolve) => {
     const listener = (tabId, info) => {
       if (tabId === voiceTabId && info.status === "complete") {
@@ -35,7 +64,6 @@ async function openVoiceTab() {
   });
 }
 
-
 async function closeVoiceTab() {
   if (!voiceTabId) return;
 
@@ -44,113 +72,231 @@ async function closeVoiceTab() {
   console.log("🛑 Voice tab closed");
 }
 
+/* ================= SESSION MANAGEMENT ================= */
+function saveCurrentSession(sessionName) {
+  const cleanedName = sessionName.trim();
+  if (!cleanedName) {
+    sendStatus("Session name is required");
+    return;
+  }
+
+  chrome.tabs.query({}, (tabs) => {
+    const payload = tabs
+      .filter((tab) => tab.url)
+      .map((tab) => ({ url: tab.url, title: tab.title || "" }));
+
+    saveSession(cleanedName, payload, () => {
+      sendStatus(`Saved session "${cleanedName}"`);
+      sendSessionList();
+    });
+  });
+}
+
+function restoreSession(sessionName) {
+  const cleanedName = sessionName.trim();
+  if (!cleanedName) {
+    sendStatus("Session name is required");
+    return;
+  }
+
+  getSession(cleanedName, (session) => {
+    if (!session || !Array.isArray(session.tabs)) {
+      sendStatus(`Session not found: ${cleanedName}`);
+      return;
+    }
+
+    session.tabs.forEach((tabInfo, index) => {
+      chrome.tabs.create({
+        url: tabInfo.url,
+        active: index === 0,
+      });
+    });
+
+    sendStatus(`Restored session "${cleanedName}"`);
+  });
+}
+
+function listSessions() {
+  getSessions((sessions) => {
+    const names = Object.values(sessions).map((session) => session.name);
+    sendSessionList();
+    sendStatus(`Saved sessions: ${names.length}`);
+  });
+}
+
+/* ================= TAB SEARCH ================= */
+function findAndSwitchTab(keyword) {
+  const normalizedKeyword = normalize(keyword);
+  if (!normalizedKeyword) {
+    sendStatus("Find keyword is required");
+    return;
+  }
+
+  chrome.tabs.query({}, (tabs) => {
+    const match = tabs.find((tab) => {
+      const urlText = normalize(tab.url || "");
+      const titleText = normalize(tab.title || "");
+      return urlText.includes(normalizedKeyword) || titleText.includes(normalizedKeyword);
+    });
+
+    if (match) {
+      chrome.tabs.update(match.id, { active: true });
+      sendStatus(`Switched to tab: ${match.title || match.url}`);
+    } else {
+      sendStatus(`No tab found for "${keyword}"`);
+    }
+  });
+}
+
 /* ================= COMMAND HANDLING ================= */
-
 function handleCommand(rawText) {
-  const text = rawText.toLowerCase();
-  console.log("🎙️ Raw voice:", text);
+  const text = rawText.toLowerCase().trim();
+  if (!text) return;
 
-  // SYSTEM COMMANDS
   if (text.includes("stop listening")) {
-    chrome.runtime.sendMessage({ type: "STATUS", text: "Stopped" });
+    sendStatus("Stopped");
     chrome.runtime.sendMessage({ type: "STOP_VOICE" });
     return;
   }
 
-  // OPEN
-  if (text.includes("open")) {
+  if (text.startsWith("save session ")) {
+    const name = extractSessionName(text, "save session");
+    saveCurrentSession(name);
+    return;
+  }
+
+  if (text.startsWith("restore session ")) {
+    const name = extractSessionName(text, "restore session");
+    restoreSession(name);
+    return;
+  }
+
+  if (text === "list sessions") {
+    listSessions();
+    return;
+  }
+
+  if (text.startsWith("find ")) {
+    const keyword = extractSessionName(text, "find");
+    findAndSwitchTab(keyword);
+    return;
+  }
+
+  if (/\bopen\b/.test(text)) {
     const key = extractKey(text, ["open"]);
     openCommand(key);
     return;
   }
 
-  // SWITCH
-  if (text.includes("switch")) {
-    const key = extractKey(text, ["switch", "switch to"]);
+  if (/\bswitch to\b/.test(text) || /\bswitch\b/.test(text)) {
+    const key = extractKey(text, ["switch to", "switch"]);
     switchCommand(key);
     return;
   }
 
-  // CLOSE
-  if (text.includes("close")) {
+  if (/\bclose\b/.test(text)) {
     const key = extractKey(text, ["close"]);
     closeCommand(key);
     return;
   }
 
-  console.log("❌ No command matched");
+  // default fallback: treat bare keyword as an open command
+  openCommand(text);
 }
-
-function extractKey(text, triggers) {
-  let cleaned = text;
-
-  triggers.forEach((t) => {
-    cleaned = cleaned.replace(t, "");
-  });
-
-  return cleaned.replace(/\s+/g, "").trim();
-}
-
-
 
 function openCommand(key) {
+  const normalizedKey = normalize(key);
+  if (!normalizedKey) {
+    sendStatus("Open command missing a target");
+    return;
+  }
+
   chrome.storage.local.get("voice_shortcuts", (res) => {
     const commands = res.voice_shortcuts || {};
-    const url = commands[key];
+    let url = commands[normalizedKey];
 
-    if (!url) return;
+    if (!url) {
+      const match = Object.entries(commands).find(([savedKey]) =>
+        savedKey.includes(normalizedKey)
+      );
+      url = match?.[1];
+    }
+
+    if (!url) {
+      sendStatus(`No saved command matched: ${normalizedKey}`);
+      return;
+    }
 
     chrome.tabs.query({}, (tabs) => {
       const existing = tabs.find(
         (tab) =>
           tab.url &&
-          tab.url.toLowerCase().includes(url.replace("https://", "").replace("http://", ""))
+          tab.url.toLowerCase().includes(
+            url.replace("https://", "").replace("http://", "")
+          )
       );
 
       if (existing) {
         chrome.tabs.update(existing.id, { active: true });
-        console.log("🔁 Switched to existing tab");
+        sendStatus("Switched to existing tab");
       } else {
         chrome.tabs.create({ url });
-        console.log("🆕 Opened new tab");
+        sendStatus("Opened new tab");
       }
     });
   });
 }
 
 function switchCommand(keyword) {
+  const normalizedKeyword = normalize(keyword);
+  if (!normalizedKeyword) {
+    sendStatus("Switch keyword is required");
+    return;
+  }
+
   chrome.tabs.query({}, (tabs) => {
-    const match = tabs.find(
-      (tab) =>
-        tab.url?.toLowerCase().includes(keyword) ||
-        tab.title?.toLowerCase().includes(keyword)
-    );
+    const match = tabs.find((tab) => {
+      const urlText = normalize(tab.url || "");
+      const titleText = normalize(tab.title || "");
+      return urlText.includes(normalizedKeyword) || titleText.includes(normalizedKeyword);
+    });
 
     if (match) {
       chrome.tabs.update(match.id, { active: true });
+      sendStatus(`Switched to tab: ${match.title || match.url}`);
+    } else {
+      sendStatus(`No matching tab to switch`);
     }
   });
 }
 
 function closeCommand(keyword) {
+  const normalizedKeyword = normalize(keyword);
+  if (!normalizedKeyword) {
+    sendStatus("Close keyword is required");
+    return;
+  }
+
   chrome.tabs.query({}, (tabs) => {
-    const match = tabs.find(
-      (tab) =>
-        tab.url?.toLowerCase().includes(keyword) ||
-        tab.title?.toLowerCase().includes(keyword)
-    );
+    const match = tabs.find((tab) => {
+      const urlText = normalize(tab.url || "");
+      const titleText = normalize(tab.title || "");
+      return urlText.includes(normalizedKeyword) || titleText.includes(normalizedKeyword);
+    });
 
     if (match) {
       chrome.tabs.remove(match.id);
+      sendStatus(`Closed tab: ${match.title || match.url}`);
+    } else {
+      sendStatus(`No matching tab to close`);
     }
   });
 }
 
 /* ================= MESSAGE ROUTER ================= */
-
 chrome.runtime.onMessage.addListener(async (msg) => {
   if (msg.type === "START_VOICE") {
-    await openVoiceTab(); // now waits correctly
+    await openVoiceTab();
     chrome.tabs.sendMessage(voiceTabId, { type: "START_VOICE" });
   }
 
