@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TabCommander - Browser Extension</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">⌘ TabCommander</div>
+            <div class="nav-right">
+                <a href="https://github.com/Sonali-Mehta-hub/TabCommander-Browser-Extension-" class="btn-outline">View on GitHub</a>
+                <button id="theme-toggle" class="btn-outline">🌙 Dark</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-container">
+            <h1>Your Browser. Keyboard First.</h1>
+            <p>Open, switch, close tabs with a single command.</p>
+            <div class="cta-buttons">
+                <a href="https://github.com/Sonali-Mehta-hub/TabCommander-Browser-Extension-/archive/refs/heads/main.zip" class="btn-filled">⬇ Download ZIP</a>
+                <a href="https://github.com/Sonali-Mehta-hub/TabCommander-Browser-Extension-" class="btn-outline">View on GitHub</a>
+            </div>
+            <div class="command-palette">
+                <div class="terminal">
+                    <div class="terminal-header">⌘ TabCommander</div>
+                    <div class="terminal-body">
+                        <span id="command-text"></span><span class="cursor">|</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Features Grid -->
+    <section id="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">🔍</div>
+                    <h3>Fuzzy Search</h3>
+                    <p>Type anything, find instantly</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💾</div>
+                    <h3>Save Sessions</h3>
+                    <p>Bookmark your entire tab workspace</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎤</div>
+                    <h3>Voice Control</h3>
+                    <p>Speak commands, hands free</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⌨️</div>
+                    <h3>Keyboard First</h3>
+                    <p>Ctrl+Space opens everything</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔄</div>
+                    <h3>Smart Switch</h3>
+                    <p>Never open a duplicate tab again</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔎</div>
+                    <h3>Tab Search</h3>
+                    <p>Search all open tabs by title or URL</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Install -->
+    <section id="install">
+        <div class="container">
+            <h2>Install in 3 Steps</h2>
+            <div class="install-steps">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">⬇</div>
+                    <h4>Download ZIP</h4>
+                    <p>Click the download button above</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">🔧</div>
+                    <h4>Open Extensions</h4>
+                    <p>Go to chrome://extensions in Chrome</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">✅</div>
+                    <h4>Load Unpacked</h4>
+                    <p>Enable Developer Mode, click Load Unpacked, select the unzipped folder</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Command Showcase -->
+    <section id="showcase">
+        <div class="container">
+            <h2>See It In Action</h2>
+            <div class="showcase-card">
+                <div class="showcase-header">⌘ TabCommander</div>
+                <div class="command-list">
+                    <div class="command-row">
+                        <span class="command">open gpt</span>
+                        <span class="arrow">→</span>
+                        <span class="result">Opens ChatGPT in new tab</span>
+                    </div>
+                    <div class="command-row">
+                        <span class="command">switch github</span>
+                        <span class="arrow">→</span>
+                        <span class="result">Switches to open GitHub tab</span>
+                    </div>
+                    <div class="command-row">
+                        <span class="command">close youtube</span>
+                        <span class="arrow">→</span>
+                        <span class="result">Closes YouTube tab</span>
+                    </div>
+                    <div class="command-row">
+                        <span class="command">save session work</span>
+                        <span class="arrow">→</span>
+                        <span class="result">Saves all open tabs as "work"</span>
+                    </div>
+                    <div class="command-row">
+                        <span class="command">find stackoverflow</span>
+                        <span class="arrow">→</span>
+                        <span class="result">Finds tab by title or URL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <p>Built with 💜 by Sonali Kumari</p>
+            <a href="https://github.com/Sonali-Mehta-hub/TabCommander-Browser-Extension-" class="github-link">GitHub</a>
+            <p>MIT License · No tracking · No servers · All data stays local</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
