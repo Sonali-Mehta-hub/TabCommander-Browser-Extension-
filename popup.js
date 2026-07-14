@@ -19,6 +19,15 @@ let savedCommands = {};
 let dropdownItems = [];
 let selectedDropdownIndex = -1;
 
+/* ================= DEBOUNCE HELPER ================= */
+function debounce(fn, delay = 250) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
 /* ================= UI HELPERS ================= */
 function updateStatus(text) {
   statusEl.textContent = `Status: ${text}`;
@@ -264,6 +273,11 @@ function updateSuggestions(value) {
   }
 }
 
+// Debounced wrapper — prevents updateSuggestions (and the chrome.tabs.query
+// call inside searchOpenTabs) from firing on every single keystroke.
+// Only runs once the user pauses typing for 250ms.
+const debouncedUpdateSuggestions = debounce(updateSuggestions, 250);
+
 saveBtn.addEventListener("click", () => {
   const command = commandInput.value.trim();
   const url = urlInput.value.trim();
@@ -313,7 +327,7 @@ chrome.runtime.onMessage.addListener((msg) => {
 
 if (manualCommandInput) {
   manualCommandInput.addEventListener("input", (e) => {
-    updateSuggestions(e.target.value);
+    debouncedUpdateSuggestions(e.target.value);
   });
 
   manualCommandInput.addEventListener("keydown", (e) => {
